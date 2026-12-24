@@ -69,6 +69,7 @@ void MainMenuAbilitySlice::SetupContent(UIViewGroup* content)
 
     MenuItem items[menuItemMaxCount];
     int16_t count = 0;
+    items[count++] = { "XComponent 组件验证", "XComponentDemoSlice" };
 #if defined(GRAPHIC_ENABLE_BUTTON_FLAG) && GRAPHIC_ENABLE_BUTTON_FLAG
     items[count++] = { "Button 组件验证", "ButtonRmTestSlice" };
 #endif

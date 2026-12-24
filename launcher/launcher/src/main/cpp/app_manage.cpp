@@ -163,7 +163,11 @@ bool AppManage::StartApp(AppInfo* app)
     SetElementBundleName(&element, app->appName_);
     SetElementAbilityName(&element, app->abilityName_);
     SetWantElement(&want1, element);
-    SetWantData(&want1, "WantData", strlen("WantData") + 1);
+    BundleInfo bundleInfo;
+    memset_s(&bundleInfo, sizeof(BundleInfo), 0, sizeof(BundleInfo));
+    if (GetBundleInfo(app->appName_, 1, &bundleInfo) == 0 && bundleInfo.codePath != nullptr) {
+        SetWantData(&want1, bundleInfo.codePath, strlen(bundleInfo.codePath) + 1);
+    }
     StartAbility(&want1);
     ClearElement(&element);
     ClearWant(&want1);

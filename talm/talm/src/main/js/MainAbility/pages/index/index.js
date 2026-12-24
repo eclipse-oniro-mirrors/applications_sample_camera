@@ -11,6 +11,9 @@ export default {
   goBack() {
     app.terminate();
   },
+  goXComponent() {
+    router.replace({ uri: 'pages/xctest/xctest'});
+  },
   goFlex() {
     router.replace({ uri: 'pages/flex/flex'});
   },

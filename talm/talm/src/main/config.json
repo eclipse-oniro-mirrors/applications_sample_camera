@@ -42,6 +42,7 @@
       {
         "pages": [
           "pages/index/index",
+          "pages/xctest/xctest",
           "pages/gradient/gradient",
           "pages/flex/flex",
           "pages/animation/animation",
@@ -121,6 +122,16 @@
           "pages/lightGraphics/rm009/index009"
         ],
         "name": "AceAbility"
+      }
+    ],
+    "reqPermissions": [
+      {
+        "name": "ohos.permission.CAMERA",
+        "reason": "USER_GRANT",
+        "usedScene": {
+          "ability": [".AceAbility"],
+          "when": "inuse"
+        }
       }
     ]
   }
