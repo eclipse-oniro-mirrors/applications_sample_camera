@@ -1,0 +1,42 @@
+<!--
+    Copyright (c) 2026 Huawei Device Co., Ltd.
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+-->
+<!-- 视频播放验证：全幅视频 + 悬浮操作条，自带进度条(controls) + 自动循环(loop) -->
+<stack class="container">
+    <video class="video" ref="videoId" src="{{videoSrc}}" autoplay="true" controls="true" loop="true"
+        poster="/userdata/photo/tmp.jpg"
+        onprepared="onPrepared" onstart="onStart" onpause="onPause" onfinish="onFinish"
+        onerror="onError" ontimeupdate="onTimeUpdate" onseeked="onSeeked"></video>
+
+    <div class="topBar">
+        <input class="back-btn" type="button" value="返回" onclick="goBack" />
+        <text class="title">视频播放验证</text>
+        <text class="status">{{statusText}}</text>
+    </div>
+
+    <div class="ctrlBar">
+        <input class="btn" type="button" value="播放" onclick="startVideo" />
+        <input class="btn" type="button" value="暂停" onclick="pauseVideo" />
+        <input class="btn" type="button" value="定位10s" onclick="seekVideo" />
+        <input class="btn" type="button" value="循环:{{loopLabel}}" onclick="toggleLoop" />
+        <input class="btn" type="button" value="静音:{{mutedLabel}}" onclick="toggleMute" />
+        <input class="btn" type="button" value="时长" onclick="queryDuration" />
+    </div>
+
+    <div class="srcBar">
+        <input class="srcBtn" type="button" value="/userdata/video/test.mp4" onclick="srcTest" />
+        <input class="srcBtn" type="button" value="/userdata/video/sample-5s-360p.mp4" onclick="src360p" />
+        <input class="srcBtn" type="button" value="/userdata/video/sample-5s-720p.mp4" onclick="src720p" />
+    </div>
+</stack>
