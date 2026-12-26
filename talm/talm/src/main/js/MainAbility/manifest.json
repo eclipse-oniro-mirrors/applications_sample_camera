@@ -82,7 +82,8 @@
     "pages/lightGraphics/rm009/basic_combine/basic_combine",
     "pages/lightGraphics/rm009/boundary_anim/boundary_anim",
     "pages/lightGraphics/rm009/exception_anim/exception_anim",
-    "pages/lightGraphics/rm009/index009"
+    "pages/lightGraphics/rm009/index009",
+    "pages/videoPlay/videoPlay"
   ],
   "deviceType": [
     "phone", "tv","tablet","car","smartWatch","sportsWatch","smartVision"

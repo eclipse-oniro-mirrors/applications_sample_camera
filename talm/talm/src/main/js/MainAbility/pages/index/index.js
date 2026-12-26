@@ -19,5 +19,8 @@ export default {
   },
   goPageAnimation() {
     router.replace({ uri: 'pages/page_animation/page_animation'});
+  },
+  goVideo() {
+    router.replace({ uri: 'pages/videoPlay/videoPlay'});
   }
 };
