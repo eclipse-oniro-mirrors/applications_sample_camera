@@ -6,6 +6,7 @@
   "minPlatformVersion": 4,
   "pages": [
     "pages/index/index",
+    "pages/xctest/xctest",
     "pages/gradient/gradient",
     "pages/flex/flex",
     "pages/animation/animation",

@@ -4,6 +4,7 @@
 Usage: talm_build_js.py <source_root> <output_dir>
 """
 import glob
+import hashlib
 import os
 import shutil
 import subprocess
@@ -88,6 +89,38 @@ def _ensure_ace_loader_lib(ace_loader):
             subprocess.run(cmd, check=True, cwd=ace_loader)
 
 
+def _sha256(path):
+    digest = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _sync_plugin_to_lib(ace_loader):
+    """Refresh lib/ counterparts of ace-loader plugin sources on drift.
+
+    webpack only requires files under lib/, yet feature patches (e.g. the
+    xcomponent whitelist in plugin/templater/lite_component_map.js) change
+    the plugin sources.  plugin/ and lib/ are parallel trees of plain
+    CommonJS files, so any missing or outdated lib file is overwritten
+    with its plugin counterpart.
+    """
+    plugin_dir = os.path.join(ace_loader, "plugin")
+    lib_dir = os.path.join(ace_loader, "lib")
+    if not os.path.isdir(plugin_dir):
+        return
+    for root, _dirs, files in os.walk(plugin_dir):
+        for name in files:
+            src = os.path.join(root, name)
+            rel = os.path.relpath(src, plugin_dir)
+            dst = os.path.join(lib_dir, rel)
+            if os.path.isfile(dst) and _sha256(dst) == _sha256(src):
+                continue
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy2(src, dst)
+
+
 def _copy_build_output(tmp_build, out_dir):
     """Copy webpack build output to out_dir, dropping sourcemaps and logs."""
     skip_filenames = {"image_convert_result.txt"}
@@ -117,6 +150,11 @@ def main():
         return 1
 
     _ensure_ace_loader_lib(ace_loader)
+    _sync_plugin_to_lib(ace_loader)
+
+    # NOTE: the xcomponent tag whitelist lives in the ace-loader source
+    # (ace-loader/plugin/templater/lite_component_map.js, repo
+    # developtools_ace_js2bundle), so no runtime patching is needed here.
 
     tmp_build = tempfile.mkdtemp(prefix="talm_webpack_")
     try:
@@ -129,8 +167,6 @@ def main():
             ],
             cwd=ace_loader,
             check=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.STDOUT,
         )
         os.makedirs(out_dir, exist_ok=True)
         _copy_build_output(tmp_build, out_dir)

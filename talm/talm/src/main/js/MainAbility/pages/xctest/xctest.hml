@@ -1,0 +1,21 @@
+<div class="container">
+  <div class="header">
+    <input class="back-btn" type="button" value="返回" onclick="goBack" />
+    <text class="title">XComponent验证</text>
+  </div>
+  <div class="content">
+    <xcomponent ref="xc"
+                class="surface"
+                type="surface"
+                onload="onXComponentLoad"
+                ondestroy="onXComponentDestroy" />
+    <div class="info-area">
+      <text class="info-text">{{surfaceId}}</text>
+      <text class="info-text">{{logText}}</text>
+    </div>
+    <div class="btn-area">
+      <input class="op-btn" type="button" value="Show" onclick="show" />
+      <input class="op-btn" type="button" value="Close" onclick="close" />
+    </div>
+  </div>
+</div>
